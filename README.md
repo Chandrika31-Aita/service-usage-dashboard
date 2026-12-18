@@ -4,23 +4,29 @@ A small FastAPI dashboard that reads `service-usage.json` from the project root.
 
 ## Install and run
 
-From the project root, create and activate a virtual environment, then install dependencies:
+From the project root, create a virtual environment:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 ```
 
-Start the application with one command:
+Install dependencies:
 
 ```powershell
-python -m uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Open <http://127.0.0.1:8000>. The interactive API documentation is at <http://127.0.0.1:8000/docs>.
+Start the application:
 
-If your system does not recognize `python`, use the full path to your Python 3.10+ executable in these commands.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
+```
+
+Open <http://127.0.0.1:8000>.
+
+The interactive API documentation is available at <http://127.0.0.1:8000/docs>.
+
+If `python` is not recognized, use the full path to your Python 3.10+ executable when creating the virtual environment.
 
 ## Dashboard behavior
 
