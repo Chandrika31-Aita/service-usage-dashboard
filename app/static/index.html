@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Service health | Operations</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Service health dashboard home"><span class="brand-mark">S</span><span>Signal<span class="brand-muted"> / Operations</span></span></a>
+      <div class="topbar-meta"><span class="live-dot"></span><span>Service telemetry</span><span class="meta-divider">·</span><span id="date-range">Loading date range…</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">OPERATIONS OVERVIEW</p>
+          <h1>Service health</h1>
+          <p class="intro-copy">Track reliability, latency, and spend across your services.</p>
+        </div>
+        <label class="filter-wrap" for="service-filter"><span>Service</span>
+          <select id="service-filter" aria-label="Filter dashboard by service"><option value="all">All services</option></select>
+        </label>
+      </section>
+
+      <section class="metric-grid" aria-label="Key metrics">
+        <article class="metric-card">
+          <div class="card-heading"><span class="metric-icon requests-icon">↗</span><span class="metric-label">REQUESTS &amp; RELIABILITY</span><span class="status-pill" id="reliability-status">—</span></div>
+          <div class="metric-main"><strong id="total-requests">—</strong><span class="metric-unit">requests</span></div>
+          <div class="metric-footer"><span class="error-rate" id="error-rate">—</span><span>error rate</span><span class="footer-divider">·</span><span id="total-errors">—</span><span>errors</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="card-heading"><span class="metric-icon latency-icon">◷</span><span class="metric-label">DAILY P95 LATENCY</span><span class="unit-tag">MILLISECONDS</span></div>
+          <div class="metric-main"><strong id="latest-latency">—</strong><span class="metric-unit">latest available</span></div>
+          <div class="metric-footer"><span id="latency-context">Each plotted value is a service/day P95.</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="card-heading"><span class="metric-icon cost-icon">$</span><span class="metric-label">VALID COST</span><span class="unit-tag">USD</span></div>
+          <div class="metric-main"><strong id="total-cost">—</strong><span class="metric-unit">total cost</span></div>
+          <div class="metric-footer"><span id="cost-per-1k">—</span><span>per 1,000 requests</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PERFORMANCE</p><h2>Latency over time</h2></div><span class="panel-note">P95 · ms</span></div>
+          <div id="latency-chart" class="chart" role="img" aria-label="Daily P95 latency chart"><div class="loading">Loading latency data…</div></div>
+          <div id="chart-legend" class="legend" aria-label="Chart series"></div>
+        </article>
+        <aside class="panel quality-panel">
+          <div class="panel-heading"><div><p class="eyebrow">DATA INTEGRITY</p><h2>Data quality</h2></div><span id="quality-count" class="quality-count">—</span></div>
+          <p class="quality-intro">Issues affecting the current view</p>
+          <ul id="quality-list" class="quality-list"><li class="loading">Checking records…</li></ul>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>Source: service-usage.json</span><span id="record-count">—</span></footer>
+      <div id="app-error" class="error-banner" role="alert" hidden></div>
+    </main>
+  </div>
+</body>
+</html>
